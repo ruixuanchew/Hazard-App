@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SITSecure | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='assets/logo.svg') }}" type="image/svg+xml">
+</head>
+
+<body>
+    <div class="main">
+        {% include 'common/sidebar.html' %}
+
+        <div class="main-content">
+            {% include 'common/topbar.html' %}
+            <div class="reports-section">
+                <div class="reports-section-header">
+                    <h1>Reports</h1>
+                    <a href="{{ url_for('report') }}" class="upload-btn" role="button" aria-label="Submit Report">
+                        <span><i class="fa-sharp fa-solid fa-arrow-up-from-bracket"></i>Upload</span>
+                    </a>
+                </div>
+                <div class="filters">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Fires">Fires</option>
+                        <option value="Faulty Facilities/Equipment">Faulty Facilities/Equipment</option>
+                        <option value="Vandalism">Vandalism</option>
+                        <option value="Suspicious Activity">Suspicious Activity</option>
+                        <option value="Others">Others</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="unresolved">Unresolved</option>
+                        <option value="pending">Pending</option>
+                        <option value="reviewing">Reviewing</option>
+                        <option value="emergency">Emergency</option>
+                        <option value="resolved">Resolved</option>
+                        <!-- Add more status values as needed -->
+                    </select>
+                    <select id="dateFilter">
+                        <option value="">All Dates</option>
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+                <div class="reports-table-container">
+                    <table id="reportTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const home_reports = JSON.parse('{{ reports | tojson | safe }}');
+    </script>
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,659 @@
+@import url('https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-chubby/css/uicons-regular-chubby.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* All pages affected */
+:root {
+  --dark-blue: #1A1B29;
+  --light-blue: #ECEFF8;
+  --black: #343a40;
+  --green: #467B65;
+  --hover-green: #3B6755;
+  --border: #e3e4e8;
+  --hover: #ECEFF8;
+  --gray: #364153;
+  --light: #D6D6D6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  font-size: 14px;
+  height: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 28px;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+label,
+input,
+textarea,
+select {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Status Design*/
+.status-badge {
+  font-weight: 600;
+  padding: 0.5em 1em;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  user-select: none;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background-color: #F8E8D9;
+  color: #D78D30;
+}
+
+.status-resolved {
+  background-color: #EBF5ED;
+  color: #32813D;
+}
+
+.status-emergency {
+  background-color: #F3E6E5;
+  color: #8E433E;
+}
+
+.status-unresolved {
+  background-color: #F3F7F9;
+  color: #636B71;
+}
+
+.status-reviewing {
+  background-color: #E5F4F8;
+  color: #2B8AF0;
+}
+
+/* Side Bar */
+body div.main {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background-color: var(--dark-blue);
+  color: var(--light);
+  width: 300px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+@media (max-width: 1280px) {
+  .sidebar {
+    width: 60px;
+    min-width: 60px;
+  }
+}
+
+.sidebar div.company-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+
+.sidebar div.company-logo div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sidebar div.company-logo p {
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0;
+}
+
+@media (max-width: 1280px) {
+  .sidebar div.company-logo p {
+    display: none;
+  }
+}
+
+.sidebar i {
+  font-size: 24px;
+}
+
+.sidebar .toggle-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+@media (max-width: 1280px) {
+  .sidebar nav a {
+    display: flex;
+    align-items: center;
+  }
+
+  .sidebar nav a i {
+    color: var(--light);
+    padding-right: 0;
+    display: block;
+  }
+
+  .sidebar nav a span {
+    display: none;
+  }
+}
+
+.sidebar nav a:hover {
+  background-color: var(--hover);
+  color: var(--black);
+}
+
+.sidebar nav i {
+  padding-right: 16px;
+  font-size: 16px;
+}
+
+
+/* Top Bar */
+.top-bar {
+  border-bottom: 1px solid var(--border);
+  padding: 22px;
+  display: flex;
+  justify-content: end;
+  min-height: 64px;
+}
+
+.top-bar i {
+  font-size: 18px;
+  padding-right: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.top-bar p {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+/* —— Header wrapper for title + button —— */
+.reports-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* —— Base button styles (if not already defined) —— */
+.upload-btn {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--green);
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  width: fit-content;
+  /* margin-top: 16px; */
+}
+
+.upload-btn:hover {
+  background-color: var(--hover-green);
+}
+
+.upload-btn i {
+  padding-right: 8px;
+}
+
+/* Reports for users (homepage) */
+.main-content {
+  flex: 1;
+}
+
+.reports-section {
+  padding: 22px;
+}
+
+.reports-table-container {
+  width: 100%;
+  background: white;
+  padding-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  max-width: 100vw;
+  overflow-x: auto;
+}
+
+div.filters {
+  display: flex;
+  justify-content: end;
+  column-gap: 16px;
+  margin-bottom: 16px;
+}
+
+div.filters select {
+  display: block;
+  outline-style: solid;
+  outline-color: var(--border);
+  outline-width: 1px;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+table#reportTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+table#reportTable th,
+td {
+  text-align: left;
+  white-space: nowrap;
+}
+
+table#reportTable thead th {
+  font-weight: 600;
+  padding: 12px;
+  font-size: 14px;
+}
+
+table#reportTable tbody td {
+  padding: 12px;
+}
+
+table#reportTable tbody tr:hover {
+  background-color: var(--hover);
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  padding: 6px 11px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--black);
+  background-color: white;
+  border: 1.5px solid var(--border);
+}
+
+.pagination button.active {
+  background-color: var(--green);
+  color: white;
+  border: 1.5px solid var(--green);
+}
+
+.pagination button:disabled {
+  cursor: default;
+  color: var(--border);
+}
+
+.category-fires {
+  color: #AA3052;
+}
+
+.category-faulty {
+  color: gray;
+}
+
+.category-vandalism {
+  color: #8B81CD;
+}
+
+.category-suspicious {
+  color: #E0AC63;
+}
+
+.category-others {
+  color: #7088F0;
+}
+
+.category-default {
+  color: black;
+}
+
+
+/* Form card spacing */
+.card-body {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* .controls already gives flex and gap, but ensure inputs stretch */
+.controls {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.controls label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #343a40;
+}
+
+.controls input[type="text"],
+.controls textarea,
+.controls select,
+.controls input[type="file"] {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.controls input[type="text"]:focus,
+.controls textarea:focus,
+.controls select:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, .25);
+  outline: none;
+}
+
+/* Small helper text */
+.controls small {
+  color: #6c757d;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+/* Right-align the final button container */
+.controls--actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+/* Login Page */
+
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Login container: centers form */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-form-container {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  min-width: 300px;
+  display: flex;
+  column-gap: 64px;
+  min-width: 960px;
+}
+
+@media (max-width: 1536px) {
+
+  /* Styles for screens ≤ 768px (e.g., tablets, phones) */
+  .login-form-container {
+    column-gap: 48px;
+    min-width: 860px;
+  }
+}
+
+@media (max-width: 1280px) {
+
+  /* Styles for screens ≤ 768px (e.g., tablets, phones) */
+  .login-form-container {
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 1024px) {
+
+  /* Styles for screens ≤ 768px (e.g., tablets, phones) */
+  .login-form-container {
+    column-gap: 24px;
+    min-width: 0px;
+    padding: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Styles for screens ≤ 768px (e.g., tablets, phones) */
+  .login-form-container {
+    flex-direction: column;
+    column-gap: 24px;
+    min-width: 0px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  /* Styles for screens ≤ 768px (e.g., tablets, phones) */
+  .login-form-container {
+    flex-direction: column;
+    column-gap: 24px;
+    min-width: 0px;
+    margin: 8px;
+    padding: 16px;
+  }
+}
+
+.login-form-container div.company-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.login-form-container div.company-logo div {
+  display: flex;
+  gap: 10px;
+}
+
+.login-form-container div.company-logo p {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.login-form-container i {
+  font-size: 14px;
+  color: var(--green)
+}
+
+.login-form-container h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 48px;
+}
+
+.login-form-container img#campus {
+  width: 100%;
+  height: auto;
+  max-width: 480px;
+}
+
+.login-form-container>div {
+  flex: 1;
+}
+
+form.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form.login-form div {
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+}
+
+form.login-form div>label {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 16px;
+  display: block;
+}
+
+form.login-form div>input {
+  display: block;
+  outline-style: solid;
+  outline-color: var(--border);
+  outline-width: 1px;
+  padding: 8px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.login-form-container div.campus-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+form.login-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--green);
+  color: white;
+  padding: 10px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+form.login-form button:hover {
+  background-color: var(--hover-green);
+}
+
+p.already {
+  text-align: center;
+  font-weight: 500;
+  margin-top: 16px;
+}
+
+p.already a {
+  text-decoration: underline;
+  cursor: pointer;
+  /* optional if it's clickable */
+}
+
+p.already a:hover {
+  color: #A8A8A8;
+}
+
+/* Add some basic styling for flash messages */
+.flash-messages {
+  margin-bottom: 20px;
+}
+
+.alert {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.alert-info {
+  background-color: #cce7ff;
+  color: #004085;
+  border: 1px solid #b8daff;
+}

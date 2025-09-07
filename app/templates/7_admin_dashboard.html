@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>SITSecure | Admin Dashboard</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+  <link rel="icon" href="{{ url_for('static', filename='assets/logo.svg') }}" type="image/svg+xml">
+</head>
+<body>
+  <div class="main">
+ 
+    {% include 'common/sidebar.html' %}
+    <div class="main-content">
+
+    {% include 'common/topbar.html' %}
+    <div class="admin-card shadow-sm border-0 mb-4 w-100"> 
+    <div class="card-body-admin">
+    <h1>Admin Dashboard</h1>    
+    <hr>
+    <div id="flashMessageContainer" class="flash-message-container"></div>
+    <div class="row">
+    <div class="admin-content-row">
+    
+
+
+    <!-- Status Sidebar -->
+    <div class="col-md-2 mb-3 mb-md-0 border-end adminsidebar">
+      <h4 class="mb-3">Filter Status</h4>
+      <ul class="nav flex-column" id="statusFilterSidebar">
+        <li class="nav-item">
+          <a class="nav-link active" href="#" data-status="all">All Reports</a>
+        </li>
+        <br>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-status="unresolved">Unresolved</a>
+        </li>
+        <br>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-status="pending">Pending</a>
+        </li>
+        <br>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-status="reviewing">Reviewing</a>
+        </li>
+        <br>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-status="emergency">Emergency</a>
+        </li>
+        <br>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-status="resolved">Resolved</a>
+        </li>
+      </ul>
+    </div>
+    
+    <!-- Search, Sort, Filter -->
+    <div class="col-md-10">
+    <div class="controls-admin mb-4">
+      <input id="searchInput" type="search" class="form-control" placeholder="Search reports..." aria-label="Search reports" />
+
+      <select id="sortSelect" class="form-select" aria-label="Sort reports">
+        <option value="id-asc">Sort by Report ID (Asc)</option>
+        <option value="id-desc">Sort by Report ID (Desc)</option>
+        <option value="desc-asc">Sort by Title (A-Z)</option>
+        <option value="desc-desc">Sort by Title (Z-A)</option>
+      </select>
+
+      <select id="filterCategory" class="form-select" aria-label="Filter by Category">
+        <option value="all">All Categories</option>
+        <option value="fires">Fires</option>
+        <option value="faulty_facilities">Faulty Facilities/Equipments</option>
+        <option value="vandalism">Vandalism</option>
+        <option value="suspicious_activity">Suspicious Activity</option>
+        <option value="other">Others</option>
+      </select>
+    </div>
+
+    <!-- Table Content -->
+    <div class="table-responsive">
+      
+      <div class="admin-table-container">
+        
+      <table class="table align-middle" aria-describedby="reportsTableCaption">
+      <caption id="reportsTableCaption" class="visually-hidden">List of hazard reports with actions</caption>
+      <thead class="admintable">
+        <tr>
+          <th scope="col">Report ID</th>
+          <th scope="col">Title</th>
+          <th scope="col">Category</th>
+          <th scope="col">Status</th>
+          <th scope="col" style="min-width: 180px;">Update Status</th>
+          <th scope="col">See More</th>
+          <th scope="col">Delete</th>
+        </tr>
+      </thead>
+      <tbody id="reportsTableBody">
+        {% for report in reports %}
+        <tr 
+        data-reportid="{{ report.report_id | e}}"
+        data-title="{{ report.title | e}}" 
+        data-category="{{ report.category_name.replace('_', ' ').title() | e}}" 
+        data-username="{{report.username | e }}"
+        data-status="{{ report.status_name | lower | e}}" 
+        data-description="{{ report.description | e }}" 
+        data-createdat="{{report.created_at | e}}">
+          <td>{{ report.report_id | e}}</td>
+          <td><div class="ellipsis-admin-title">{{ report.title | e}}</div></td>
+          <td>{{ report.category_name.replace('_', ' ').title() | e}}</td>
+          <td><span class="status-badge status-{{ report.status_name | lower | e}}">
+            {{ report.status_name | capitalize | e}}
+          </span></td>
+          <td>
+            <div class="select">
+              <div class="selected" data-default="{{ report.status_name | capitalize | e}}">
+                {{ report.status_name | capitalize | e}}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="1em"
+                  viewBox="0 0 512 512"
+                  class="arrow"
+                >
+                  <path
+                    d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+                  ></path>
+                </svg>
+              </div>
+              <div class="options">
+                {% for status in statuses %}
+                  {% if status.name != report.status_name %}
+                  <div title="option-{{ status.status_id | e}}">
+                    <input id="option-{{ status.status_id | e}}-{{ report.report_id | e}}" name="option-{{ report.report_id | e}}" type="radio" />
+                    <label class="option" for="option-{{ status.status_id | e}}-{{ report.report_id | e}}" data-txt="{{ status.name | capitalize | e}}"></label>
+                  </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </td>
+          <td>
+            <button class="animated-button">
+            <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+              <path
+                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+              ></path>
+            </svg>
+            <span class="text">View More Details</span>
+            <span class="circle"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+              <path
+                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+              ></path>
+            </svg>
+          </button>
+          </td>
+          <td>
+          <button class="bin-button" data-reportid="{{ report.report_id | e}}">
+          <svg
+            class="bin-top"
+            viewBox="0 0 39 7"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line y1="5" x2="39" y2="5" stroke="white" stroke-width="4"></line>
+            <line
+              x1="12"
+              y1="1.5"
+              x2="26.0357"
+              y2="1.5"
+              stroke="white"
+              stroke-width="3"
+            ></line>
+          </svg>
+          <svg
+            class="bin-bottom"
+            viewBox="0 0 33 39"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <mask id="path-1-inside-1_8_19" fill="white">
+              <path
+                d="M0 0H33V35C33 37.2091 31.2091 39 29 39H4C1.79086 39 0 37.2091 0 35V0Z"
+              ></path>
+            </mask>
+            <path
+              d="M0 0H33H0ZM37 35C37 39.4183 33.4183 43 29 43H4C-0.418278 43 -4 39.4183 -4 35H4H29H37ZM4 43C-0.418278 43 -4 39.4183 -4 35V0H4V35V43ZM37 0V35C37 39.4183 33.4183 43 29 43V35V0H37Z"
+              fill="white"
+              mask="url(#path-1-inside-1_8_19)"
+            ></path>
+            <path d="M12 6L12 29" stroke="white" stroke-width="4"></path>
+            <path d="M21 6V29" stroke="white" stroke-width="4"></path>
+          </svg>
+        </button>
+        </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-center mt-4" id="paginationContainer"></div>
+    </div>
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+
+  <!-- Report Details Modal -->
+  <div class="modal fade" id="reportDetailsModal" tabindex="-1" aria-labelledby="reportDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reportDetailsModalLabel">Report Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="modalContent">
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background: white; border-radius: 10px;">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteReportConfirmModal">Confirm Deletion</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Are you sure you want to delete this report? This action cannot be undone.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="confirmDeleteBtn" type="button" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <script>
+    const ALL_STATUSES = JSON.parse('{{ statuses | tojson | safe }}');
+  </script>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
